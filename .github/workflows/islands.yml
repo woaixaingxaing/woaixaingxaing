@@ -2,7 +2,7 @@ name: Contribution city
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 17 * * *'
+    - cron: '23 * * * *'
 permissions:
   contents: write
 concurrency: contribution-islands
@@ -11,10 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: chunxubioinfor/commit-diorama@314794c98303c620a447ac488d7957f2d8cd3800
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: woaixaingxaing/commit-diorama@9e41664f7541374907338e819d1f286935c13b33
         with:
           themes: metropolis
+          weather: ${{ secrets.WEATHER_LOCATION }}
           output-dir: islands
       - name: Publish metropolis
         run: |
