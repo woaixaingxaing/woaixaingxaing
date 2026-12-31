@@ -17,6 +17,10 @@
 
 ## 天气与昼夜
 
+顶部中央显示北京时间的图片生成时间（精确到秒）、星期与节日，刷新时更新。左下角为天气来源与气温报告时间，两者可能不同。左上角的 SVG 图标随天气和昼夜变化。
+
+固定节日按公历标注。2027 年假期依据[国务院办公厅通知](https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html)，元宵、三月三等日期依据[公历农历对照表](https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf)。跨年夜等纪念日不表示放假。后续年份需补充当年假期和农历日期。
+
 日出时进入白天，日落时进入夜间，采用当地当日数据，备用模型使用当地昼夜标记。白天晴、多云、阴时每隔 36、44、52 秒分别飞过 5、4、3 只鸟，每次约 10 秒。夜间、雨雪、雷暴、雾天或天气现象未知时不显示飞鸟。昼夜和天气随工作流更新。
 
 本页使用[天气版 Fork](https://github.com/woaixaingxaing/commit-diorama)。在仓库 Settings → Secrets and variables → Actions 设置以下仓库 Secret，无需天气 API Key。
