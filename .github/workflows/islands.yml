@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-      - uses: woaixaingxaing/commit-diorama@acaf2c905e05b9125c96c63ae2dbf1b032cbe6ab
+      - uses: woaixaingxaing/commit-diorama@9e56bd7e68363c0a3623215e69db44f15477423f
         with:
           themes: metropolis
           station: ${{ secrets.WEATHER_STATION }}
