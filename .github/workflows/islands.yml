@@ -2,7 +2,7 @@ name: Contribution city
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '8,23,38,53 * * * *'
 permissions:
   contents: write
 concurrency: contribution-islands
@@ -15,6 +15,7 @@ jobs:
       - uses: woaixaingxaing/commit-diorama@acaf2c905e05b9125c96c63ae2dbf1b032cbe6ab
         with:
           themes: metropolis
+          station: ${{ secrets.WEATHER_STATION }}
           district: ${{ secrets.WEATHER_DISTRICT }}
           weather: ${{ secrets.WEATHER_LOCATION }}
           output-dir: islands

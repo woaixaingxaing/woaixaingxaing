@@ -19,13 +19,14 @@
 
 本页使用[天气版 Fork](https://github.com/woaixaingxaing/commit-diorama)。在仓库 Settings → Secrets and variables → Actions 设置以下仓库 Secret，无需天气 API Key。
 
-- `WEATHER_DISTRICT` 填写六位行政区划代码。优先使用 [UAPI 区县天气](https://uapis.cn/docs/api-reference/get-misc-weather)，图中显示天气、气温和数据发布时间（北京时间）。昼夜按当天日出日落判断。区县数据不保证来自区内独立气象站。
-- `WEATHER_LOCATION` 填写备用纬度和经度，例如 `52.52,13.41`。区划不符、报告超过 90 分钟或接口异常时，使用 [Open-Meteo](https://open-meteo.com/) 的模型数据（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。两者都不可用时显示原版城市。
+- `WEATHER_STATION` 填写[中央气象台](https://www.nmc.cn/)对应城市的站点代码。
+- `WEATHER_DISTRICT` 填写 [UAPI](https://uapis.cn/docs/api-reference/get-misc-weather) 六位区划代码。两路实况按北京时间取较新的气温，同刻优先中央气象台。天气现象取自有效的 UAPI 报告。图中时间对应气温。城市和区县可能不在同一观测点。
+- `WEATHER_LOCATION` 填写备用纬度和经度，例如 `52.52,13.41`。两路实况均无效或超过 90 分钟时使用 [Open-Meteo](https://open-meteo.com/) 模型数据（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。全部失败时显示原版城市。
 
-运行时向对应服务发送区划代码或两位小数坐标，图片不展示地名或坐标。页面展示上次运行的结果，并非连续更新。复用时请保留来源链接。
+运行时向对应服务发送站点代码、区划代码或两位小数坐标，图片不展示地名或坐标。页面展示上次运行的结果，并非连续更新。复用时请保留来源链接。
 
 ## 更新与排查
 
-- 每小时第 23 分钟计划运行，实际时间可能延迟。也可按第 3 步手动刷新。图片无变化时不会新增提交。
+- 每 15 分钟（每小时第 8、23、38、53 分钟）计划运行，实际时间可能延迟。也可按第 3 步手动刷新。图片无变化时不会新增提交。
 - 图片缺失时，先查看最近一次运行结果，确认文件名、大小写和 README 路径一致。
 - 如果生成成功但推送失败，检查工作流写权限和分支规则。要求通过拉取请求合并的仓库需要调整发布步骤，保留原有分支保护。
