@@ -1,0 +1,32 @@
+name: Contribution islands
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 17 * * *'
+permissions:
+  contents: write
+concurrency: contribution-islands
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: chunxubioinfor/commit-diorama@314794c98303c620a447ac488d7957f2d8cd3800
+        with:
+          themes: floating-island,archipelago
+          output-dir: islands
+      - name: Publish both islands
+        run: |
+          set -eu
+          for theme in floating-island archipelago; do
+            test -s "islands/$theme.svg"
+            grep -q '<svg' "islands/$theme.svg"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- islands/floating-island.svg islands/archipelago.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh contribution islands"
+            git push origin HEAD:main
+          fi
