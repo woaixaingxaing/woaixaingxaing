@@ -1,4 +1,4 @@
-name: Contribution islands
+name: Contribution city
 on:
   workflow_dispatch:
   schedule:
@@ -14,19 +14,17 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - uses: chunxubioinfor/commit-diorama@314794c98303c620a447ac488d7957f2d8cd3800
         with:
-          themes: all
+          themes: metropolis
           output-dir: islands
-      - name: Publish ten themes
+      - name: Publish metropolis
         run: |
           set -eu
-          for theme in floating-island archipelago metropolis venice medieval tokyo construction farm lowpoly voxel; do
-            test -s "islands/$theme.svg"
-            grep -q '<svg' "islands/$theme.svg"
-          done
+          test -s islands/metropolis.svg
+          grep -q '<svg' islands/metropolis.svg
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- islands/*.svg
+          git add -- islands/metropolis.svg
           if ! git diff --cached --quiet; then
-            git commit -m "Refresh contribution islands"
+            git commit -m "Refresh contribution city"
             git push origin HEAD:main
           fi
