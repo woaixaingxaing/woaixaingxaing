@@ -5,7 +5,7 @@
 ## 在自己的主页使用
 
 1. 使用与 GitHub 用户名同名的公开仓库，保留已有介绍。此工作流以 `main` 为默认分支。
-2. 将 [islands.yml](.github/workflows/islands.yml) 复制到自己仓库的 `.github/workflows/islands.yml`。默认读取仓库所有者的贡献记录。需要启用 GitHub Actions，允许工作流使用内置令牌写入仓库内容，并允许所引用的两个 Action。无需填写个人令牌。
+2. 先复制整个 [city](city/) 目录至仓库根目录，再将 [islands.yml](.github/workflows/islands.yml) 复制到自己仓库的 `.github/workflows/islands.yml`。默认读取仓库所有者的贡献记录。需要启用 GitHub Actions，允许工作流使用内置令牌写入仓库内容，并允许 checkout 和仓库内的 Action。无需填写个人令牌。
 3. 在 Actions 中选择 **Contribution city**，点击 **Run workflow**，选中 `main` 并运行。成功后确认仓库中已生成 `islands/metropolis.svg`。
 4. 在根目录 README.md 中加入以下示例。图片路径相对于仓库根目录，不需要改用户名。
 
@@ -23,7 +23,7 @@
 
 日出时进入白天，日落时进入夜间，采用当地当日数据，备用模型使用当地昼夜标记。白天晴、多云、阴时每隔 36、44、52 秒分别飞过 5、4、3 只鸟，每次约 10 秒。夜间、雨雪、雷暴、雾天或天气现象未知时不显示飞鸟。昼夜和天气随工作流更新。
 
-本页使用[天气版 Fork](https://github.com/woaixaingxaing/commit-diorama)。在仓库 Settings → Secrets and variables → Actions 设置以下仓库 Secret，无需天气 API Key。
+生成器已随仓库提供，见[本地 Action](city/action.yml) 和 [MIT 许可](city/LICENSE)。未配置天气时仍显示城市与生成时间。天气为可选功能。在仓库 Settings → Secrets and variables → Actions 设置以下仓库 Secret，无需天气 API Key。
 
 - `WEATHER_STATION` 填写[中央气象台](https://www.nmc.cn/)对应城市的站点代码。
 - `WEATHER_DISTRICT` 填写 [UAPI](https://uapis.cn/docs/api-reference/get-misc-weather) 六位区划代码。两路实况按北京时间取较新的气温，同刻优先中央气象台。天气现象取自有效的 UAPI 报告。图中时间对应气温。城市和区县可能不在同一观测点。
