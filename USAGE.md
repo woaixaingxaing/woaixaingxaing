@@ -17,9 +17,12 @@
 
 ## 天气与昼夜
 
-本页使用[天气版 Fork](https://github.com/woaixaingxaing/commit-diorama)，将 [Open-Meteo](https://open-meteo.com/) 的当前天气、昼夜和气温绘制到城市图中。天气数据按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。页面展示上次生成的结果。
+本页使用[天气版 Fork](https://github.com/woaixaingxaing/commit-diorama)。在仓库 Settings → Secrets and variables → Actions 设置以下仓库 Secret，无需天气 API Key。
 
-在仓库 Settings → Secrets and variables → Actions 添加仓库 Secret `WEATHER_LOCATION`，填入城市中心的纬度和经度，例如 `52.52,13.41`。运行时会向 Open-Meteo 发送保留两位小数的坐标。公开图仅展示天气和温度。未配置或请求失败时显示原版城市。复用时请保留天气来源链接。
+- `WEATHER_DISTRICT` 填写六位行政区划代码。优先使用 [UAPI 区县天气](https://uapis.cn/docs/api-reference/get-misc-weather)，图中显示天气、气温和数据发布时间（北京时间）。昼夜按当天日出日落判断。区县数据不保证来自区内独立气象站。
+- `WEATHER_LOCATION` 填写备用纬度和经度，例如 `52.52,13.41`。区划不符、报告超过 90 分钟或接口异常时，使用 [Open-Meteo](https://open-meteo.com/) 的模型数据（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。两者都不可用时显示原版城市。
+
+运行时向对应服务发送区划代码或两位小数坐标，图片不展示地名或坐标。页面展示上次运行的结果，并非连续更新。复用时请保留来源链接。
 
 ## 更新与排查
 
