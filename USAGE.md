@@ -17,6 +17,8 @@
 
 ## 天气与昼夜
 
+日出时进入白天，日落时进入夜间，采用当地当日数据，备用模型使用当地昼夜标记。白天晴、多云、阴时每隔 36、44、52 秒分别飞过 5、4、3 只鸟，每次约 10 秒。夜间、雨雪、雷暴、雾天或天气现象未知时不显示飞鸟。昼夜和天气随工作流更新。
+
 本页使用[天气版 Fork](https://github.com/woaixaingxaing/commit-diorama)。在仓库 Settings → Secrets and variables → Actions 设置以下仓库 Secret，无需天气 API Key。
 
 - `WEATHER_STATION` 填写[中央气象台](https://www.nmc.cn/)对应城市的站点代码。
